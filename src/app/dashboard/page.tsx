@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { requireUser } from "@/lib/dal";
 import { db } from "@/lib/db";
 import { getBalance } from "@/lib/ledger";
@@ -34,9 +35,14 @@ export default async function Dashboard() {
           </div>
         ))}
       </div>
-      <p className="mt-8 rounded-lg border border-dashed border-slate-300 p-6 text-sm text-slate-500">
-        Top-ups, orders and billing will appear here in the next phases.
-      </p>
+      <div className="mt-6">
+        <Link
+          href="/dashboard/wallet"
+          className="inline-block rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+        >
+          Add credits
+        </Link>
+      </div>
     </div>
   );
 }
