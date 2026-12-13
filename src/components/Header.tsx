@@ -12,6 +12,8 @@ export async function Header() {
           {site.name}
         </Link>
         <nav className="flex items-center gap-4 text-sm font-medium text-slate-700">
+          <Link href="/services" className="hover:text-indigo-700">Services</Link>
+          <Link href="/track" className="hidden hover:text-indigo-700 sm:block">Track order</Link>
           {user ? (
             <>
               {user.role === "ADMIN" && (

@@ -12,6 +12,7 @@ Built with Next.js (App Router), Postgres, Prisma and Razorpay.
 npm install
 npm run db:migrate
 ADMIN_EMAIL=you@example.com ADMIN_PASSWORD='choose-a-password' npm run db:seed
+# add SEED_SAMPLE=1 to the line above to also load a placeholder catalogue
 npm run dev
 ```
 
@@ -22,6 +23,8 @@ npm run dev
 - `src/lib/dal.ts`: `requireUser` / `requireAdmin`. Every protected page and action calls these.
 - `src/proxy.ts`: early redirect for logged-out visitors (not the real check).
 - `src/lib/ledger.ts`: credit balance, computed from the append-only ledger.
+- `src/lib/orders.ts`: place, complete and reject orders. Charging and refunds happen here.
+- `src/lib/email.ts`: placeholder that logs instead of sending.
 - `src/lib/razorpay.ts`: Razorpay API calls and signature checks.
 - `src/lib/wallet.ts`: credits a captured top-up exactly once.
 - `src/app/api/webhooks/razorpay/route.ts`: webhook endpoint.
@@ -30,8 +33,10 @@ npm run dev
 
 - Phase 1 (foundation): schema, signup, login, logout, roles, dashboard and admin shells.
 - Phase 2 (wallet): Razorpay top-ups, the credits ledger and transaction history.
+- Phase 3 (orders): service catalogue, ordering with credits, licence-key delivery,
+  order tracking, an admin order queue, and refunds on rejected orders.
 
-Next: service catalogue and orders.
+Next: full admin panel (service and stock management), then subscriptions.
 
 ## Razorpay setup
 

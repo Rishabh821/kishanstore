@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { requireAdmin } from "@/lib/dal";
 import { db } from "@/lib/db";
 
@@ -28,6 +29,12 @@ export default async function Admin() {
           </div>
         ))}
       </div>
+      <Link
+        href="/admin/orders"
+        className="mt-6 inline-block rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+      >
+        Open order queue
+      </Link>
     </div>
   );
 }
